@@ -1,0 +1,13 @@
+# Dependencies and build outputs
+node_modules/
+out/
+*.vsix
+.vscode-test/
+
+# Local tooling and reports
+.artifacts/
+.agents/
+.pi-lens/
+.rumdl_cache/
+coverage/
+.DS_Store

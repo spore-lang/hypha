@@ -1,0 +1,890 @@
+{
+  "name": "Spore",
+  "scopeName": "source.spore",
+  "fileTypes": ["sp"],
+  "patterns": [
+    {
+      "include": "#expression"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.line.number-sign.spore",
+      "begin": "#",
+      "end": "(?=[  ])|$"
+    },
+    "string": {
+      "name": "string.quoted.double.spore",
+      "begin": "(?:(?<![\\p{L}\\p{N}_])(?!(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|let|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr|where|import|when|if|else|match)(?![\\p{L}\\p{N}_]))\\p{L}+)?\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.spore",
+          "match": "\\\\(?:.|$)"
+        }
+      ]
+    },
+    "number": {
+      "name": "constant.numeric.spore",
+      "match": "(?<![\\p{L}\\p{N}_])(?:0x_*[\\da-fA-F][\\da-fA-F_]*|0o_*[0-7][0-7_]*|0b_*[01][01_]*|\\d[\\d_]*(?:(?<=\\d)\\.\\d[\\d_]*)?(?:[eE][+-]?\\d[\\d_]*)?)(?:\\p{L}[\\p{L}\\p{N}_]*)?(?![\\p{L}\\p{N}_])"
+    },
+    "hole": {
+      "name": "constant.language.hole.spore",
+      "match": "@\\{\\}|(?<![\\p{L}\\p{N}_])_(?![\\p{L}\\p{N}_])"
+    },
+    "keyword": {
+      "name": "keyword.control.spore",
+      "match": "(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|let|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr|where|import|when|if|else|match)(?![\\p{L}\\p{N}_])"
+    },
+    "operator": {
+      "name": "keyword.operator.spore",
+      "match": "[+*/%=<>!:&|^?$-]+|~=|~~|~|\\\\/|\\.\\.\\."
+    },
+    "punctuation": {
+      "name": "punctuation.separator.spore",
+      "match": "[,;]"
+    },
+    "reference": {
+      "begin": "(?<![\\p{L}\\p{N}_])(?!(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|let|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr|where|import|when|if|else|match)(?![\\p{L}\\p{N}_]))[\\p{L}_][\\p{L}\\p{N}_]*",
+      "beginCaptures": {
+        "0": {
+          "name": "variable.other.spore"
+        }
+      },
+      "end": "(?=\\S)",
+      "applyEndPatternLast": true,
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#level-arguments"
+        },
+        {
+          "include": "#brackets"
+        }
+      ]
+    },
+    "member": {
+      "begin": "\\.(?!\\.)",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.accessor.spore"
+        }
+      },
+      "end": "(?=\\S)",
+      "applyEndPatternLast": true,
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "begin": "(?<![\\p{L}\\p{N}_])(?!(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|let|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr|where|import|when|if|else|match)(?![\\p{L}\\p{N}_]))[\\p{L}_][\\p{L}\\p{N}_]*",
+          "beginCaptures": {
+            "0": {
+              "name": "variable.other.property.spore"
+            }
+          },
+          "end": "(?=\\S)",
+          "applyEndPatternLast": true,
+          "patterns": [
+            {
+              "include": "#level-arguments"
+            },
+            {
+              "include": "#brackets"
+            }
+          ]
+        },
+        {
+          "name": "constant.numeric.spore",
+          "match": "\\d+"
+        }
+      ]
+    },
+    "level-parameters": {
+      "name": "meta.level-parameters.spore",
+      "begin": "@<",
+      "end": ">|(?=[;{}])|(?=(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr)(?![\\p{L}\\p{N}_]))",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.universe.begin.spore"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.universe.end.spore"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "name": "variable.parameter.universe.spore",
+          "match": "(?<![\\p{L}\\p{N}_])(?!(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|let|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr|where|import|when|if|else|match)(?![\\p{L}\\p{N}_]))[\\p{L}_][\\p{L}\\p{N}_]*"
+        },
+        {
+          "include": "#operator"
+        },
+        {
+          "include": "#punctuation"
+        },
+        {
+          "name": "punctuation.section.group.spore",
+          "match": "[()]"
+        }
+      ]
+    },
+    "level-arguments": {
+      "name": "meta.level-arguments.spore",
+      "begin": "@<",
+      "end": ">|(?=[;{}])|(?=(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr)(?![\\p{L}\\p{N}_]))",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.universe.begin.spore"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.universe.end.spore"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "name": "variable.other.universe.spore",
+          "match": "(?<![\\p{L}\\p{N}_])(?!(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|let|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr|where|import|when|if|else|match)(?![\\p{L}\\p{N}_]))[\\p{L}_][\\p{L}\\p{N}_]*"
+        },
+        {
+          "include": "#operator"
+        },
+        {
+          "include": "#punctuation"
+        },
+        {
+          "name": "punctuation.section.group.spore",
+          "match": "[()]"
+        }
+      ]
+    },
+    "generic-parameters": {
+      "name": "meta.generic-parameters.spore",
+      "begin": "\\[",
+      "end": "\\]|(?=(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr)(?![\\p{L}\\p{N}_]))",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.parameters.begin.spore"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parameters.end.spore"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#generic-parameter-items"
+        }
+      ]
+    },
+    "parameters": {
+      "name": "meta.parameters.spore",
+      "begin": "\\(",
+      "end": "\\)|(?=(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr)(?![\\p{L}\\p{N}_]))",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.parameters.begin.spore"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parameters.end.spore"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#parameter-items"
+        }
+      ]
+    },
+    "type-declaration": {
+      "name": "meta.type-declaration.spore",
+      "begin": "(?<![\\p{L}\\p{N}_])(?:type|case)(?![\\p{L}\\p{N}_])",
+      "beginCaptures": {
+        "0": {
+          "name": "keyword.declaration.spore"
+        }
+      },
+      "end": "(?<=\\})|(?=[:=;}()]|->)|(?=(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr)(?![\\p{L}\\p{N}_]))",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#level-parameters"
+        },
+        {
+          "include": "#type-body"
+        },
+        {
+          "begin": "(?<![\\p{L}\\p{N}_])(?!(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|let|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr|where|import|when|if|else|match)(?![\\p{L}\\p{N}_]))[\\p{L}_][\\p{L}\\p{N}_]*",
+          "beginCaptures": {
+            "0": {
+              "name": "entity.name.type.spore"
+            }
+          },
+          "end": "(?=[;{}])|(?=(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr)(?![\\p{L}\\p{N}_]))",
+          "patterns": [
+            {
+              "include": "#generic-parameters"
+            },
+            {
+              "include": "#expression"
+            }
+          ]
+        }
+      ]
+    },
+    "type-body": {
+      "name": "meta.block.spore",
+      "begin": "\\{",
+      "end": "\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.block.begin.spore"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.block.end.spore"
+        }
+      },
+      "patterns": [
+        {
+          "begin": "(?<![\\p{L}\\p{N}_.])from(?=\\s+[\\p{L}_][\\p{L}\\p{N}_]*\\s*(?:[;#]|$)|\\s*(?:#|$))",
+          "beginCaptures": {
+            "0": {
+              "name": "keyword.declaration.spore"
+            }
+          },
+          "end": "([\\p{L}_][\\p{L}\\p{N}_]*)|(?=[^\\s#])",
+          "endCaptures": {
+            "1": {
+              "name": "variable.other.property.spore"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comment"
+            }
+          ]
+        },
+        {
+          "name": "keyword.declaration.spore",
+          "match": "(?<![\\p{L}\\p{N}_.])match(?![\\p{L}\\p{N}_])"
+        },
+        {
+          "begin": "(?<![+*/%=<>!:&|^?$-])[:=](?![+*/%=<>!:&|^?$-])",
+          "beginCaptures": {
+            "0": {
+              "name": "keyword.operator.spore"
+            }
+          },
+          "end": "(?=[;}])",
+          "patterns": [
+            {
+              "include": "#expression"
+            }
+          ]
+        },
+        {
+          "include": "#level-parameters"
+        },
+        {
+          "include": "#property-binding"
+        },
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    "module-declaration": {
+      "name": "meta.module-declaration.spore",
+      "begin": "(?<![\\p{L}\\p{N}_])(?:module)(?![\\p{L}\\p{N}_])",
+      "beginCaptures": {
+        "0": {
+          "name": "keyword.declaration.spore"
+        }
+      },
+      "end": "(?=[:=;{}()]|->)|(?=(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr)(?![\\p{L}\\p{N}_]))",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#level-parameters"
+        },
+        {
+          "include": "#generic-parameters"
+        },
+        {
+          "name": "entity.name.namespace.spore",
+          "match": "(?<![\\p{L}\\p{N}_])(?!(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|let|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr|where|import|when|if|else|match)(?![\\p{L}\\p{N}_]))[\\p{L}_][\\p{L}\\p{N}_]*"
+        }
+      ]
+    },
+    "function-declaration": {
+      "name": "meta.function-declaration.spore",
+      "begin": "(?<![\\p{L}\\p{N}_])(?:fn|method)(?![\\p{L}\\p{N}_])",
+      "beginCaptures": {
+        "0": {
+          "name": "keyword.declaration.spore"
+        }
+      },
+      "end": "(?<=\\))|(?=[:=;{}]|->)|(?=(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr)(?![\\p{L}\\p{N}_]))",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#level-parameters"
+        },
+        {
+          "include": "#generic-parameters"
+        },
+        {
+          "include": "#parameters"
+        },
+        {
+          "name": "entity.name.type.spore",
+          "match": "(?<![\\p{L}\\p{N}_])[\\p{L}_][\\p{L}\\p{N}_]*(?=\\s*\\.)"
+        },
+        {
+          "name": "entity.name.function.spore",
+          "match": "(?<![\\p{L}\\p{N}_])(?!(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|let|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr|where|import|when|if|else|match)(?![\\p{L}\\p{N}_]))[\\p{L}_][\\p{L}\\p{N}_]*"
+        }
+      ]
+    },
+    "field-declaration": {
+      "name": "meta.field-declaration.spore",
+      "begin": "(?<![\\p{L}\\p{N}_])(?:field|property)(?![\\p{L}\\p{N}_])",
+      "beginCaptures": {
+        "0": {
+          "name": "keyword.declaration.spore"
+        }
+      },
+      "end": "(?=[:=;{}()]|->)|(?=(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr)(?![\\p{L}\\p{N}_]))",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#level-parameters"
+        },
+        {
+          "include": "#generic-parameters"
+        },
+        {
+          "name": "variable.other.property.spore",
+          "match": "(?<![\\p{L}\\p{N}_])(?!(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|let|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr|where|import|when|if|else|match)(?![\\p{L}\\p{N}_]))[\\p{L}_][\\p{L}\\p{N}_]*"
+        }
+      ]
+    },
+    "value-declaration": {
+      "name": "meta.value-declaration.spore",
+      "begin": "(?<![\\p{L}\\p{N}_])(?:static|let)(?![\\p{L}\\p{N}_])",
+      "beginCaptures": {
+        "0": {
+          "name": "keyword.declaration.spore"
+        }
+      },
+      "end": "(?=[:=;{}()]|->)|(?=(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr)(?![\\p{L}\\p{N}_]))",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#level-parameters"
+        },
+        {
+          "include": "#generic-parameters"
+        },
+        {
+          "name": "variable.other.spore",
+          "match": "(?<![\\p{L}\\p{N}_])(?!(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|let|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr|where|import|when|if|else|match)(?![\\p{L}\\p{N}_]))[\\p{L}_][\\p{L}\\p{N}_]*"
+        }
+      ]
+    },
+    "typed-parameter": {
+      "begin": "(?<![\\p{L}\\p{N}_])(?!(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|let|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr|where|import|when|if|else|match)(?![\\p{L}\\p{N}_]))[\\p{L}_][\\p{L}\\p{N}_]*(?=[ \\t]*(?:(?::|<:|:>)(?![+*/%=<>!:&|^?$-])|\\[[^\\[\\]\\n]*\\][ \\t]*(?::|<:|:>)(?![+*/%=<>!:&|^?$-])))",
+      "beginCaptures": {
+        "0": {
+          "name": "variable.parameter.spore"
+        }
+      },
+      "end": "(?=(?::|<:|:>)(?![+*/%=<>!:&|^?$-])|[,;){}])|(?=(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr)(?![\\p{L}\\p{N}_]))",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#generic-parameters"
+        }
+      ]
+    },
+    "property-binding": {
+      "begin": "(?<![\\p{L}\\p{N}_])(?!(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|let|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr|where|import|when|if|else|match)(?![\\p{L}\\p{N}_]))[\\p{L}_][\\p{L}\\p{N}_]*(?=[ \\t]*(?::(?![+*/%=<>!:&|^?$-])|\\[[^\\[\\]\\n]*\\][ \\t]*:(?![+*/%=<>!:&|^?$-])))",
+      "beginCaptures": {
+        "0": {
+          "name": "variable.other.property.spore"
+        }
+      },
+      "end": "(?=:(?![+*/%=<>!:&|^?$-])|[,;{}])|(?=(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr)(?![\\p{L}\\p{N}_]))",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#generic-parameters"
+        }
+      ]
+    },
+    "lambda": {
+      "name": "variable.parameter.spore",
+      "match": "(?<![\\p{L}\\p{N}_])(?!(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|let|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr|where|import|when|if|else|match)(?![\\p{L}\\p{N}_]))[\\p{L}_][\\p{L}\\p{N}_]*(?=[ \\t]*=>(?![+*/%=<>!:&|^?$-]))"
+    },
+    "dimensions": {
+      "begin": "@\\(",
+      "end": "\\)",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.dimension.begin.spore"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.dimension.end.spore"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "name": "variable.parameter.dimension.spore",
+          "match": "(?<![\\p{L}\\p{N}_])(?!(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|let|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr|where|import|when|if|else|match)(?![\\p{L}\\p{N}_]))[\\p{L}_][\\p{L}\\p{N}_]*"
+        },
+        {
+          "include": "#operator"
+        },
+        {
+          "include": "#punctuation"
+        },
+        {
+          "begin": "\\(",
+          "end": "\\)",
+          "patterns": [
+            {
+              "include": "#dimensions"
+            },
+            {
+              "include": "#expression"
+            }
+          ]
+        }
+      ]
+    },
+    "dimension": {
+      "patterns": [
+        {
+          "match": "(@)((?<![\\p{L}\\p{N}_])(?!(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|let|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr|where|import|when|if|else|match)(?![\\p{L}\\p{N}_]))[\\p{L}_][\\p{L}\\p{N}_]*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.dimension.spore"
+            },
+            "2": {
+              "name": "variable.parameter.dimension.spore"
+            }
+          }
+        },
+        {
+          "match": "(@)([01])",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.dimension.spore"
+            },
+            "2": {
+              "name": "constant.numeric.spore"
+            }
+          }
+        },
+        {
+          "name": "punctuation.definition.dimension.spore",
+          "match": "@"
+        }
+      ]
+    },
+    "boundary": {
+      "name": "meta.boundary.spore",
+      "begin": "@\\[",
+      "end": "\\]",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.boundary.begin.spore"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.boundary.end.spore"
+        }
+      },
+      "patterns": [
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    "brackets": {
+      "name": "meta.brackets.spore",
+      "begin": "\\[",
+      "end": "\\]",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.brackets.begin.spore"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.brackets.end.spore"
+        }
+      },
+      "patterns": [
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    "parens": {
+      "name": "meta.parens.spore",
+      "begin": "\\(",
+      "end": "\\)",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.begin.spore"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.end.spore"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#typed-parameter"
+        },
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    "block": {
+      "name": "meta.block.spore",
+      "begin": "\\{",
+      "end": "\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.block.begin.spore"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.block.end.spore"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#level-parameters"
+        },
+        {
+          "include": "#property-binding"
+        },
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "name": "keyword.declaration.spore",
+          "match": "(?<![\\p{L}\\p{N}_.])(?:import|where)(?![\\p{L}\\p{N}_])|@doc\\.module(?![\\p{L}\\p{N}_])"
+        },
+        {
+          "name": "storage.modifier.$0.spore",
+          "match": "(?<![\\p{L}\\p{N}_])(?:axiom|primitive)(?![\\p{L}\\p{N}_])"
+        },
+        {
+          "include": "#type-declaration"
+        },
+        {
+          "include": "#module-declaration"
+        },
+        {
+          "include": "#function-declaration"
+        },
+        {
+          "include": "#field-declaration"
+        },
+        {
+          "include": "#value-declaration"
+        },
+        {
+          "include": "#interpretation"
+        }
+      ]
+    },
+    "expression": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#declarations"
+        },
+        {
+          "include": "#keyword"
+        },
+        {
+          "include": "#membership-prefix"
+        },
+        {
+          "include": "#membership-generics"
+        },
+        {
+          "include": "#hole"
+        },
+        {
+          "include": "#level-arguments"
+        },
+        {
+          "include": "#boundary"
+        },
+        {
+          "include": "#dimensions"
+        },
+        {
+          "include": "#dimension"
+        },
+        {
+          "include": "#lambda-parameters"
+        },
+        {
+          "include": "#parens"
+        },
+        {
+          "include": "#brackets"
+        },
+        {
+          "include": "#block"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#member"
+        },
+        {
+          "include": "#lambda"
+        },
+        {
+          "include": "#operator"
+        },
+        {
+          "include": "#punctuation"
+        },
+        {
+          "include": "#reference"
+        }
+      ]
+    },
+    "membership-prefix": {
+      "begin": "(?=@<)",
+      "end": "(?=\\S)",
+      "applyEndPatternLast": true,
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#level-parameters"
+        },
+        {
+          "include": "#generic-parameters"
+        }
+      ]
+    },
+    "membership-generics": {
+      "name": "meta.generic-parameters.spore",
+      "begin": "\\[(?=[^\\[\\]\"#\\r\\n]*\\][ \\t]*[\\p{L}_])",
+      "end": "\\]|(?=(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr)(?![\\p{L}\\p{N}_]))",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.parameters.begin.spore"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parameters.end.spore"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#generic-parameter-items"
+        }
+      ]
+    },
+    "lambda-parameters": {
+      "name": "meta.parameters.spore",
+      "begin": "\\((?=[^()\"#\\r\\n]*\\)[ \\t]*=>(?![+*/%=<>!:&|^?$-]))",
+      "end": "\\)|(?=(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr)(?![\\p{L}\\p{N}_]))",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.parameters.begin.spore"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parameters.end.spore"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#parameter-items"
+        }
+      ]
+    },
+    "parameter-items": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "begin": "(?<![\\p{L}\\p{N}_])(?!(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|let|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr|where|import|when|if|else|match)(?![\\p{L}\\p{N}_]))[\\p{L}_][\\p{L}\\p{N}_]*",
+          "beginCaptures": {
+            "0": {
+              "name": "variable.parameter.spore"
+            }
+          },
+          "end": "(?=[,\\)])|(?=(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr)(?![\\p{L}\\p{N}_]))",
+          "patterns": [
+            {
+              "include": "#comment"
+            },
+            {
+              "include": "#generic-parameters"
+            },
+            {
+              "begin": "(?::|<:|:>)(?![+*/%=<>!:&|^?$-])",
+              "beginCaptures": {
+                "0": {
+                  "name": "keyword.operator.spore"
+                }
+              },
+              "end": "(?=[,\\)])|(?=(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr)(?![\\p{L}\\p{N}_]))",
+              "patterns": [
+                {
+                  "include": "$self"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "punctuation.separator.spore",
+          "match": ","
+        }
+      ]
+    },
+    "generic-parameter-items": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "name": "keyword.operator.spore",
+          "match": "[+-](?![+*/%=<>!:&|^?$-])"
+        },
+        {
+          "begin": "(?<![\\p{L}\\p{N}_])(?!(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|let|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr|where|import|when|if|else|match)(?![\\p{L}\\p{N}_]))[\\p{L}_][\\p{L}\\p{N}_]*",
+          "beginCaptures": {
+            "0": {
+              "name": "variable.parameter.generic.spore"
+            }
+          },
+          "end": "(?=[,\\]])|(?=(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr)(?![\\p{L}\\p{N}_]))",
+          "patterns": [
+            {
+              "include": "#comment"
+            },
+            {
+              "include": "#generic-parameters"
+            },
+            {
+              "begin": "(?::|<:|:>)(?![+*/%=<>!:&|^?$-])",
+              "beginCaptures": {
+                "0": {
+                  "name": "keyword.operator.spore"
+                }
+              },
+              "end": "(?=[,\\]])|(?=(?<![\\p{L}\\p{N}_])(?:type|case|module|fn|method|field|property|as|static|axiom|primitive|cases|pub|prefix|infix|infixl|infixr)(?![\\p{L}\\p{N}_]))",
+              "patterns": [
+                {
+                  "include": "$self"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "punctuation.separator.spore",
+          "match": ","
+        }
+      ]
+    },
+    "interpretation": {
+      "name": "meta.interpretation.spore",
+      "begin": "(?<![\\p{L}\\p{N}_.])as(?![\\p{L}\\p{N}_])",
+      "beginCaptures": {
+        "0": {
+          "name": "keyword.declaration.spore"
+        }
+      },
+      "end": "(type|fn|super)(?![\\p{L}\\p{N}_])|(?=[^\\s#])",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.declaration.spore"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment"
+        }
+      ]
+    }
+  }
+}

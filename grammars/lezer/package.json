@@ -1,0 +1,21 @@
+{
+  "name": "@spore-lang/lezer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.mjs",
+    "./syntax": "./spore.syntax.json"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@lezer/highlight": "^1.2.5",
+    "@lezer/lr": "^1.4.2"
+  },
+  "devDependencies": {
+    "@lezer/generator": "^1.8.0"
+  }
+}

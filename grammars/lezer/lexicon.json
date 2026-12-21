@@ -1,0 +1,15 @@
+{
+  "TypeKeyword": ["type", "case"],
+  "ModuleKeyword": ["module"],
+  "FunctionKeyword": ["fn", "method"],
+  "FieldKeyword": ["field", "property"],
+  "BindingKeyword": ["let", "static"],
+  "SourceModifier": ["axiom", "primitive"],
+  "AsKeyword": ["as"],
+  "WhereKeyword": ["where"],
+  "ImportKeyword": ["import"],
+  "CasesKeyword": ["cases"],
+  "VisibilityKeyword": ["pub"],
+  "FixityKeyword": ["prefix", "infix", "infixl", "infixr"],
+  "ControlKeyword": ["when", "if", "else", "match"]
+}

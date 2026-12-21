@@ -1,0 +1,78 @@
+{
+  "name": "hypha-vscode",
+  "displayName": "Hypha for Spore",
+  "version": "0.0.0",
+  "private": true,
+  "description": "VS Code extension for Spore powered by spore-lsp.",
+  "categories": [
+    "Programming Languages"
+  ],
+  "publisher": "spore-lang",
+  "type": "commonjs",
+  "main": "./out/extension.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "watch": "tsc -p tsconfig.json -w",
+    "vscode:prepublish": "pnpm run build"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.9.1",
+    "@types/vscode": "^1.100.0",
+    "typescript": "^5.9.3"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "spore",
+        "aliases": [
+          "Spore",
+          "spore"
+        ],
+        "extensions": [
+          ".sp",
+          ".spore"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "hypha.restartServer",
+        "title": "Hypha: Restart Language Server"
+      },
+      {
+        "command": "hypha.showResolvedServerPath",
+        "title": "Hypha: Show Resolved Server Path"
+      }
+    ],
+    "configuration": {
+      "title": "Hypha",
+      "properties": {
+        "hypha.server.path": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Absolute path to the spore-lsp binary. Leave empty to use Hypha's dev resolution strategy."
+        },
+        "hypha.server.args": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "markdownDescription": "Extra arguments passed to spore-lsp when Hypha launches it."
+        }
+      }
+    }
+  },
+  "activationEvents": [
+    "onLanguage:spore",
+    "workspaceContains:**/*.sp",
+    "workspaceContains:**/*.spore"
+  ],
+  "engines": {
+    "vscode": "^1.100.0"
+  }
+}

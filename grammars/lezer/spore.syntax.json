@@ -1,0 +1,142 @@
+{
+  "format": "lezer/1",
+  "parser": {
+    "version": 14,
+    "states": "=dQYQPOOOOQO'#Ca'#CaO$eQPO'#C`O$jOQO'#CpO(^QPO'#DRO(hQPO'#DZOOQO'#F^'#F^O,OQPO'#DeO,VQPO'#DlO,^QPO'#DmO,iQPO'#DpOOQO'#F['#F[O0OQPO'#DtOOQO'#FZ'#FZO0VQPO'#CmO0_QPO'#DxO0dQPO'#EQO0dQPO'#EUO0iQPO'#EXO0qQPO'#EfO,dQPO'#EgO7qQPO'#EhOOQO'#Ej'#EjOOQO'#Ew'#EwOOQO'#FV'#FVOOQO'#Ex'#ExQYQPOOOOQO'#Ce'#CeO8RQPO'#CdOOQO'#Cn'#CnOOQO'#Dy'#DyOOQO'#D{'#D{OOQO'#ER'#EROOQO'#EV'#EVOOQO'#EY'#EYOOQO'#E^'#E^O8^QPO'#E]OOQO'#Eb'#EbO8fQPO'#EiOOQO'#Ek'#EkOOQO'#Em'#EmOOQO'#Eo'#EoOOQO'#Er'#ErOOQO'#Cc'#CcO8kQPO,58zOOOO'#Cs'#CsOOOO'#Ey'#EyO8pOQO,59[OOQO,59[,59[O9mOQO'#DSOOQO,59m,59mOOQO,59y,59yO9tQPO,59uOOQO,59u,59uOOQO'#Dg'#DgOOQO'#F_'#F_OOQO'#E|'#E|O=cQPO,5:POOQO,5:P,5:PO=jQPO'#DfO={QPO'#DfOOQO,5:W,5:WO>QQPO,5:WOOQO,5:X,5:XOOQO,5:[,5:[O>XQPO,5:[O>`QPO'#CcOOQO'#Dw'#DwOOQO'#Fa'#FaOOQO'#FO'#FOO>pQPO,5:`OOQO,5:`,5:`O>wQPO'#EhO?UQPO'#DuO?^QPO'#DvOOQO'#Cw'#CwO?cQPO,59XOCQQPO,59XOCVQPO'#DROFgQPO,5:dOOQO'#ET'#ETOOQO,5:l,5:lOFnQPO,5:pOFvQPO'#CwOGRQPO,5:sOGZQPO,5:sOG`QPO,5:sOOQO'#Ee'#EeOGeQPO,5:{OGpQPO,5:{OOQO,5;R,5;ROGuQPO'#DiOOQO,5;S,5;SOOQO-E8v-E8vOOQO'#Cg'#CgOHQQPO,59OOHYQPO,5:wO$eQPO,5:wOOQO,5;T,5;TOOQO1G.f1G.fOOOO-E8w-E8wOOQO1G.v1G.vOHbOQO'#DWOOOO'#F]'#F]OOOO'#E{'#E{OHiOQO,59nOOQO,59n,59nOOQO1G/a1G/aOOQO-E8z-E8zOOQO1G/k1G/kOOQO,5:Q,5:QOHpQPO,5:QOOQO'#Dh'#DhOH{QPO,5:QOOQO1G/r1G/rOOQO1G/v1G/vOOQO-E8|-E8|OOQO1G/z1G/zOIZQPO,5:aOOQO,5:a,5:aOIcQPO,5:aOOQO,5:b,5:bOIhQPO'#CzOOQO1G.s1G.sOIvQPO1G.sOMeQPO'#DROOQO'#FQ'#FQOMoQPO1G0OOOQO1G0O1G0OO$eQPO'#FROMvQPO1G0[OOQO1G0[1G0[OOQO1G0_1G0_O,dQPO1G0_ONOQPO1G0_OGRQPO1G0_ONTQPO1G0_OOQO1G0g1G0gONYQPO1G0gONbQPO1G0gOOQO'#DO'#DOONmQPO'#DjO! OQPO'#DjOOQO,5:T,5:TO! TQPO,5:TOOQO1G.j1G.jOOQO1G0c1G0cO! ]QPO1G0cO! bQPO1G0cOOOO,59r,59rO! jOQO,59rOOOO-E8y-E8yOOQO1G/Y1G/YOOQO1G/l1G/lO! qQPO1G/lOOQO1G/{1G/{O! |QPO1G/{O!!RQPO'#C{OOQO,59f,59fO!!dQPO,59fO! OQPO'#C{OOQO7+$_7+$_OOQO-E9O-E9OOOQO7+%j7+%jOOQO,5;m,5;mOOQO-E9P-E9POOQO7+%v7+%vOOQO7+%y7+%yOOQO'#E['#E[OGRQPO7+%yO,dQPO7+%yONOQPO7+%yOOQO7+&R7+&RO!!lQPO7+&RO!$OQPO,5:UO!$YQPO,5:UO!$kQPO1G/oO!$vQPO1G/oOOQO1G/o1G/oOOQO7+%}7+%}O!%OQPO7+%}OOOO1G/^1G/^OOQO7+%W7+%WOOQO7+%g7+%gO!%TQPO,59gO!%_QPO1G/QO!%mQPO1G/QOOQO1G/Q1G/QO!%uQPO,59gOOQO<<Ie<<IeO,dQPO<<IeOGRQPO<<IeOOQO<<Im<<ImOOQO'#Ez'#EzO!&WQPO1G/pO!&WQPO1G/pOOQO,5;i,5;iOOQO7+%Z7+%ZO!&bQPO7+%ZOOQO-E8{-E8{OOQO<<Ii<<IiO!&mQPO1G/ROOQO,5;k,5;kOOQO7+$l7+$lO!&wQPO7+$lOOQO-E8}-E8}O!&mQPO1G/ROOQOAN?PAN?PO,dQPOAN?POOQO-E8x-E8xO!'VQPO7+%[OOQO<<Hu<<HuP!'aQPO'#E}OOQO<<HW<<HWP!'iQPO'#FPO!'tQPO7+$mOOQOG24kG24kO!(OQPO'#DR",
+    "stateData": "!(n~O#xOSPOS~ORgOUSOYkO[mO]rO^UO_gO`gOcmOeROmWOpUOqUOsUOtUO!OTO!PZO!QZO!SUO!TUO!UUO!WVO!_gO!bXO!cYO!eZO!g[O!nnO!poO!qoO!roO!soO!vpO!zqO!}rO#RsO#SsO#VuO#WuO#`wO#bxO#dyO#eyO#gzO#hzO#izO#jzO#zPO$VdO~OU{O~Of!OOh}Oi!OOj!QO#|!OO~Oe!RO!Q!TORuXUuXYuX[uX]uX^uX_uX`uXcuXmuXpuXquXsuXtuX!OuX!PuX!QuX!SuX!TuX!UuX!U![X!WuX!_uX!buX!cuX!euX!guX!nuX!puX!quX!ruX!suX!vuX!zuX!}uX#RuX#SuX#VuX#WuX#`uX#buX#duX#euX#guX#huX#iuX#juX#zuX$VuX~O#vuXluX~P${OU{O!P!VO~ORgOU%qOYkO[mO]rO^UO_gO`gOcmOeROmWOpUOqUOsUOtUO!OTO!PZO!QZO!SUO!TUO!UUO!WVO!_gO!bXO!cYO!eZO!g[O!nnO!poO!qoO!roO!soO!vpO!zqO!}rO#RsO#SsO#VuO#WuO#`wO#bxO#dyO#eyO#gzO#hzO#izO#jzO#zPO$S!WO$VdO~O!V![O~P(pOl!_O~PYOU!aO!P!aO!WVO~Ol!bO~PYORgOU!dOYkO[mO]rO^UO_gO`gOcmOeROmWOpUOqUOsUOtUO!OTO!PZO!QZO!SUO!TUO!UUO!WVO!_gO!bXO!cYO!eZO!g[O!nnO!poO!qoO!roO!soO!vpO!zqO!}rO#RsO#SsO#VuO#WuO#`wO#bxO#dyO#eyO#gzO#hzO#izO#jzO#zPO$U!eO$VdO~O!f!iO~P,pOU!mOeRO~OU!pO~OU!rO~OU!uOeRO~OU!yOeROR#YXU#YXY#YX[#YX]#YX^#YX_#YX`#YXc#YXe#YXm#YXp#YXq#YXs#YXt#YX!O#YX!P#YX!Q#YX!S#YX!T#YX!U#YX!W#YX!_#YX!b#YX!c#YX!e#YX!g#YX!n#YX!p#YX!q#YX!r#YX!s#YX!v#YX!z#YX!}#YX#R#YX#S#YX#V#YX#W#YX#`#YX#b#YX#d#YX#e#YX#g#YX#h#YX#i#YX#j#YX#v#YX#z#YX$V#YX!V#YX$S#YXl#YX!f#YX$U#YX~Om!}OR#[XU#[XY#[X[#[X]#[X^#[X_#[X`#[Xc#[Xe#[Xp#[Xq#[Xs#[Xt#[X!O#[X!P#[X!Q#[X!S#[X!T#[X!U#[X!W#[X!_#[X!b#[X!c#[X!e#[X!g#[X!n#[X!p#[X!q#[X!r#[X!s#[X!v#[X!z#[X!}#[X#R#[X#S#[X#V#[X#W#[X#`#[X#b#[X#d#[X#e#[X#g#[X#h#[X#i#[X#j#[X#z#[X$V#[X~O#v#[X!V#[X$S#[Xl#[X~P4fO[#QO]#QO#{#QO~OU{OeRO~O!U#UO~OR#VO~Of!OOh}Oi!OOj#XO#|!OO~Of#ZOh#ZOi#ZOw#ZOx#ZOy#ZO{#YO#|#ZO~Oj#^O~P9ROe!ROR}aU}aY}a[}a]}a^}a_}a`}ac}am}ap}aq}as}at}a!O}a!P}a!Q}a!S}a!T}a!U}a!W}a!_}a!b}a!c}a!e}a!g}a!n}a!p}a!q}a!r}a!s}a!v}a!z}a!}}a#R}a#S}a#V}a#W}a#`}a#b}a#d}a#e}a#g}a#h}a#i}a#j}a#v}a#z}a$V}a!V}a$S}al}a!f}a$U}a~O!V#aO~P(pO_#bOm!}Os#bOt#bO!U#UO~OU#dO~Ol#fO~PYOl#gO~PYO_VXmVX!fuX$UuX~P${O!f#iO~P,pOU{O!f#[X$U#[X~P4fO_#kOm!}O~O!U#mO~Om#nORaaUaaYaa[aa]aa^aa_aa`aacaaeaapaaqaasaataa!Oaa!Paa!Qaa!Saa!Taa!Uaa!Waa!_aa!baa!caa!eaa!gaa!naa!paa!qaa!raa!saa!vaa!zaa!}aa#Raa#Saa#Vaa#Waa#`aa#baa#daa#eaa#gaa#haa#iaa#jaa#vaa#zaa$Vaa!Vaa$Saalaa!faa$Uaa~OU!mO~Oe!RORuXUuX^uX_uXmuXpuXquXsuXtuX!OuX!PuX!QuX!SuX!TuX!UuX!WuX!_uX!buX!cuX!euX!guX!puX!quX!ruX!suX~OU#qO^UO_#rOmWOpUOqUOsUOtUO!OTO!PZO!QZO!SUO!TUO!UUO!WVO!_#rO!bXO!cYO!eZO!g[O!poO!qoO!roO!soO~OR#tO~PDyOR#wO!O#uO~Om#OX!OkX!W#OX~Om!}O!WVO~O!O#zO~OU!uO~O_#}O`#}Om!}O~OU!yO~OU$QOl$TO$S!WO~O_$VO`$VO~O_$WOm!}O~O|$ZO~P9ROj$^O~P9RO_$_Os$_Ot$_O~O_$_Om!}Os$_Ot$_O~O_$aOm!}O~O_$aO~OU$QOl$dOp$fOq$fO~Om#nORaiUaiYai[ai]ai^ai_ai`aicaieaipaiqaisaitai!Oai!Pai!Qai!Sai!Tai!Uai!Wai!_ai!bai!cai!eai!gai!nai!pai!qai!rai!sai!vai!zai!}ai#Rai#Sai#Vai#Wai#`ai#bai#dai#eai#gai#hai#iai#jai#vai#zai$Vai!Vai$Sailai!fai$Uai~O!Q!TOluX~PCVOR$iO~PDyOR$lO!O#uO~OU$nO~O!O$qO~O_$rO`$rO~O_$rO`$rOm!}O~O_$tOs$tOt$tOl!^X!_!^X~OU$QO~Ol$xO!_$vO~O_$yO~O_$yOm!}O~O|${O~P9RO_$|Os$|Ot$|O~O_$}O~O_%OOs%OOt%OOloX!_oX~Ol%RO!_%PO~O_%WO`%WO~OU#qO^UOmWOpUOqUOsUOtUO!OTO!PZO!QZO!SUO!TUO!UUO!WVO!bXO!cYO!eZO!g[O~Ol!^a!_!^a~P!!tO_%ZOs%ZOt%ZOl!^a!_!^a~OU$QOl%]O$S!WO~Ol%]O!_%^O~O_%`O~Oloa!_oa~P!!tOU$QOl%cOp$fOq$fO~Ol%cO!_%dO~O_%fOs%fOt%fOloa!_oa~Ol!^i!_!^i~P!!tOU$QOl%kO$S!WO~Oloi!_oi~P!!tOU$QOl%mOp$fOq$fO~Ol!^q!_!^q~P!!tOU$QO$S!WO~OU$QOp$fOq$fO~Oloq!_oq~P!!tO_![Xm![Xs![Xt![X!VuX$SuX~P${O!e$V^!Oe!c!b~",
+    "goto": "2`$UPPPP$V$cP$o$V%VP%cPPPPP$V%fP%rPP&^PPP&bPP&n&tPP&|PP'`'yPPP(TPP(ZPPP(ZPPPPP(q)q)u*P*b+[P(Z(ZPP(ZPPP+d,O,O,S$V,WP,dPPPP$V,tP-Q$V-WP$V-dP-p$V-|PP$V.YPP.f$V$V$V$V$V.lP.lP.lPP.lPPPP$V.x/W/^/p/z0Q0W0^0d0jPPP0pPPP1Q1h2Q(Z2WP2[ehOVWY[j!Z!`!c!heQOVWY[j!Z!`!c!hQ|QQ!UTS!k[!hQ#StQ#j!jQ$Y#TR$j#uelOVWY[j!Z!`!c!hR#Rle^OVWY[j!Z!`!c!h`eOVWYj!Z!`!cS!j[!hQ!o^Q!xbQ!{cR#TtT!OR!PQ!n^Q!wbQ#p!oR#|!xQ#o!nR$g#pQ$e#nV%b%P%d%nW$R!}$v%^%lW$c#n%P%d%nQ$u$SR%S$fxZOVWY[j!Z!`!c!h!q#s$t%O%Y%Z%a%f%j%oR!q_Y!SS!d!p#q%qR#_!UX#Z!R#Y#]$[yZOVWY[j!Z!`!c!h!q#s$t%O%Y%Z%a%f%j%oxZOVWY[j!Z!`!c!h!q#s$t%O%Y%Z%a%f%j%oQ!aXQ!|dQ#x!vS$m#y#{S%T$o$pS%g%U%VR%p%hT!XV!ZS!^V!ZX$S!}$v%^%l`vOWY[j!`!c!hS!]V!ZR#e!^S#Oe!jQ#c!]Q#l!kQ#y!vQ$O!zQ$X#SQ$`#eQ$b#jQ$p#{Q$s$PQ$z$YQ%U$oR%h%VQ$U!}V%[$v%^%lt]OVWY[j!Z!`!c!h$t%O%Y%Z%a%f%j%oQ#t!qR$i#sT!f[!hT!l[!he_OVWY[j!Z!`!c!hdfOVWY[j!Z!`!c!hT#r!q#se`OVWY[j!Z!`!c!hQ!s`R!taeaOVWY[j!Z!`!c!hebOVWY[j!Z!`!c!hQ!vbQ#{!xQ$o#zR%V$qetOVWY[j!Z!`!c!hecOVWY[j!Z!`!c!hQ!zcR$P!{efOVWY[j!Z!`!c!hQjOQ!`WQ!cYV#Pj!`!cQ!PRR#W!PQ%Y$tQ%a%OW%i%Y%a%j%oQ%j%ZR%o%fQ#]!RQ$[#YT$]#]$[Q!ZVR#`!ZQ$w$UR%_$wQ!h[R#h!hQ%Q$eR%e%QQ#s!qR$h#sQ#v!tR$k#v[iOWYj!`!cS!XV!ZT!f[!hdhOVWY[j!Z!`!c!ha%X$t%O%Y%Z%a%f%j%ot]OVWY[j!Z!`!c!h$t%O%Y%Z%a%f%j%oT#r!q#sX#[!R#Y#]$[T!YV!ZT!g[!h",
+    "nodeNames": "⚠ Comment Source ; FromDeclaration FromKeyword Identifier PropertyName InterpretationDeclaration AsKeyword as InterpretationKind type fn Operator : = TypeDeclaration TypeKeyword case LevelParameters @< LevelComment LevelName LevelIdentifier LevelComma LevelClose TypeName ] [ TypeGenericParameters TypeGenericParameter + - GenericName <: :> Reference LevelArguments LevelNumber LevelPlus LevelJoin LevelGroup LevelOpenParen LevelCloseParen Member . Number String PrefixedString > \\/ => ) ( Parens ParameterBinding ErasedMarker ParameterName GenericParameters GenericParameter , Brackets Dimension @ @[ Boundary ExplicitHole } { Block PropertyBinding WildcardArm Wildcard WhereClause WhereKeyword where ControlKeyword when if else match ModuleDeclaration ModuleKeyword module NamespaceName ImportDeclaration ImportKeyword import FunctionDeclaration FunctionKeyword method FunctionName FieldDeclaration FieldKeyword field property ValueDeclaration BindingKeyword let static VariableDefinition PatternBinding ModuleDoc LevelPrefix LambdaBinding Keyword CasesKeyword cases VisibilityKeyword pub SourceModifier axiom primitive FixityKeyword prefix infix infixl infixr Separator",
+    "maxTerm": 145,
+    "nodeProps": [
+      [
+        "openedBy",
+        28,
+        "[ @[",
+        53,
+        "(",
+        68,
+        "{"
+      ],
+      [
+        "closedBy",
+        -2,
+        29,
+        65,
+        "]",
+        54,
+        ")",
+        69,
+        "}"
+      ]
+    ],
+    "skippedNodes": [
+      0,
+      1
+    ],
+    "repeatNodeCount": 10,
+    "tokenData": "2q~R!UX^$epq$eqr%Yrs&^st(^tu%Yuv%Yvw%Yxy({yz)Qz{%Y{|%Y|})V}!O%Y!O!P)[!P!Q%Y!Q![)o![!]%Y!]!^.l!^!_%Y!_!`%Y!`!a%Y!a!b%Y!b!c.q!c!}0v!}#O1z#O#P2P#P#Q2V#Q#R%Y#R#S0v#T#o0v#o#p2[#p#q%Y#q#r2a#r#s2f#y#z$e$f$g$e$g#BY0v#BY#BZ$e#BZ$IS0v$IS$I_$e$I_$I|0v$I|$JO$e$JO$JT0v$JT$JU$e$JU$KV0v$KV$KW$e$KW&FU0v&FU&FV$e&FV;'S0v;'S;=`1t<%lO0v~$jY#x~X^$epq$e#y#z$e$f$g$e#BY#BZ$e$IS$I_$e$I|$JO$e$JT$JU$e$KV$KW$e&FU&FV$e~%__^~qr%Ytu%Yuv%Yvw%Yz{%Y{|%Y}!O%Y!P!Q%Y![!]%Y!^!_%Y!_!`%Y!`!a%Y!a!b%Y#Q#R%Y#p#q%Y~&aXOr&^rs&|s#O&^#O#P'R#P;'S&^;'S;=`(W<%l~&^~O&^~~&|~'RO!Q~~'UTO;'S&^;'S;=`'e;=`~&^~O&^~~&|~'hYOr&^rs&|s#O&^#O#P'R#P;'S&^;'S;=`(W;=`<%l&^<%l~&^~O&^~~&|~(ZP;=`<%l&^~(cUP~OY(^Z](^^$I|(^$JO;'S(^;'S;=`(u<%lO(^~(xP;=`<%l(^~)QO!W~~)VO!V~~)[O!_~~)aP!O~!O!P)d~)gP!O!P)j~)oO^~~)tb!P~!O!P*|!Q![)o!c!g,^!g!h-b!h!},^#R#S)o#T#X,^#X#Y-b#Y#o,^$g#BY,^#BZ$IS,^$I_$I|,^$JO$JT,^$JU$KV,^$KW&FU,^&FV;'S,^;'S;=`-[<%lO,^~+PP!Q![+S~+Xa!P~!Q![+S!c!g,^!g!h-b!h!},^#R#S+S#T#X,^#X#Y-b#Y#o,^$g#BY,^#BZ$IS,^$I_$I|,^$JO$JT,^$JU$KV,^$KW&FU,^&FV;'S,^;'S;=`-[<%lO,^~,c]!P~!Q![,^!c!},^#R#S,^#T#o,^$g#BY,^#BZ$IS,^$I_$I|,^$JO$JT,^$JU$KV,^$KW&FU,^&FV;'S,^;'S;=`-[<%lO,^~-_P;=`<%l,^~-g_!P~{|.f}!O.f!Q![,^!c!},^#R#S,^#T#o,^$g#BY,^#BZ$IS,^$I_$I|,^$JO$JT,^$JU$KV,^$KW&FU,^&FV;'S,^;'S;=`-[<%lO,^~.iP!Q![,^~.qOR~~.vS!b~!^!_/S!}#O/X#W#X/^#o#p0k~/XOe~~/^O!c~~/aP#c#d/d~/gP#V#W/j~/mP!O!P/p~/sP#a#b/v~/yP#c#d/|~0PP#W#X0S~0VP#i#j0Y~0]P#`#a0`~0cP#X#Y0f~0kO$V~~0nP#q#r0q~0vO!e~~0{]U~!Q![0v!c!}0v#R#S0v#T#o0v$g#BY0v#BZ$IS0v$I_$I|0v$JO$JT0v$JU$KV0v$KW&FU0v&FV;'S0v;'S;=`1t<%lO0v~1wP;=`<%l0v~2POm~~2SP!P!Q)j~2[Ol~~2aO!g~~2fO!f~~2kQ^~!_!`)j#r#s)j",
+    "tokenizers": [
+      1,
+      {
+        "data": "&f~RnX^#Ppq#Pst#txy$cyz$h{|$m|}$r!Q![$w!`!a%P!c!}%U#O#P&Y#R#S%U#T#o%U#y#z#P$f$g#P$g#BY%U#BY#BZ#P#BZ$IS%U$IS$I_#P$I_$I|%U$I|$JO#P$JO$JT%U$JT$JU#P$JU$KV%U$KV$KW#P$KW&FU%U&FU&FV#P&FV;'S%U;'S;=`&S<%lO%U~#UY#|~X^#Ppq#P#y#z#P$f$g#P#BY#BZ#P$IS$I_#P$I|$JO#P$JT$JU#P$KV$KW#P&FU&FV#P~#yUf~OY#tZ]#t^$I|#t$JO;'S#t;'S;=`$]<%lO#t~$`P;=`<%l#t~$hO{~~$mO|~~$rOx~~$wOi~~$|Pw~!Q![$w~%UOj~~%Z]h~!Q![%U!c!}%U#R#S%U#T#o%U$g#BY%U#BZ$IS%U$I_$I|%U$JO$JT%U$JU$KV%U$KW&FU%U&FV;'S%U;'S;=`&S<%lO%U~&VP;=`<%l%U~&]P!P!Q&`~&eOy~~",
+        "prec": 251
+      }
+    ],
+    "topRules": {
+      "Source": [
+        0,
+        2
+      ]
+    },
+    "dynamicPrecedences": {
+      "4": 2,
+      "56": 1,
+      "71": 1,
+      "72": 2,
+      "74": 2,
+      "86": 2,
+      "97": 1,
+      "105": 1
+    },
+    "specialized": [
+      {
+        "term": 6,
+        "table": {
+          "from": 269,
+          "type": 24,
+          "fn": 26,
+          "super": 271,
+          "_": 289,
+          "erased": 285,
+          "case": 38,
+          "module": 168,
+          "method": 182,
+          "field": 190,
+          "property": 192,
+          "let": 198,
+          "static": 200,
+          "axiom": 224,
+          "primitive": 226,
+          "as": 20,
+          "where": 152,
+          "import": 176,
+          "cases": 216,
+          "pub": 220,
+          "prefix": 230,
+          "infix": 232,
+          "infixl": 234,
+          "infixr": 236,
+          "when": 156,
+          "if": 158,
+          "else": 160,
+          "match": 162
+        }
+      },
+      {
+        "term": 14,
+        "table": {
+          ":": 30,
+          "=": 32,
+          ">": 100,
+          "+": 64,
+          "\\/": 102,
+          "-": 66,
+          "<:": 70,
+          ":>": 72,
+          "=>": 104
+        }
+      }
+    ],
+    "tokenPrec": 2460
+  },
+  "highlights": {
+    "Comment LevelComment": "comment",
+    "ExplicitHole": "keyword",
+    "String PrefixedString/Identifier": "string",
+    "Number LevelNumber": "number",
+    "Keyword! TypeKeyword! WhereKeyword! ModuleKeyword! ImportKeyword! FunctionKeyword! FieldKeyword! BindingKeyword! AsKeyword! InterpretationKind! FromKeyword! ErasedMarker! \"@doc.module\"": "keyword",
+    "TypeName!": "type",
+    "NamespaceName!": "namespace",
+    "FunctionName!": "function",
+    "PropertyName!": "property",
+    "VariableDefinition! Reference/Identifier Wildcard!": "variable",
+    "ParameterName! Dimension/Identifier": "parameter",
+    "GenericName!": "genericParameter",
+    "LevelName!": "universeParameter",
+    "LevelArguments/LevelIdentifier LevelGroup/LevelIdentifier": "variable",
+    "LevelPlus LevelJoin": "operator",
+    "LevelClose LevelComma LevelOpenParen LevelCloseParen": "punctuation",
+    "Operator \"+\" \"-\" \"<:\" \":>\" \"\\/\" \"=\" \"=>\" \">\"": "operator",
+    "\"(\" \")\" \"[\" \"]\" \"{\" \"}\" \"@<\" \"@[\" \"@\" \".\" \",\" \";\" \":\"": "punctuation"
+  },
+  "folding": [
+    "Block",
+    "Parens",
+    "Brackets",
+    "TypeGenericParameters",
+    "GenericParameters",
+    "Boundary",
+    "LevelArguments",
+    "LevelParameters"
+  ]
+}

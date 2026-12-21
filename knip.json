@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": ["tests/*.test.mjs"],
+      "project": ["scripts/*.mjs", "tests/*.mjs"]
+    },
+    "editors/vscode": {
+      "project": ["src/**/*.ts"]
+    },
+    "grammars/lezer": {
+      "entry": ["tests/*.test.mjs"],
+      "project": ["**/*.mjs"]
+    },
+    "grammars/textmate": {
+      "entry": ["tests/*.test.mjs", "tests/host.cjs"],
+      "project": ["**/*.mjs", "tests/*.cjs"],
+      "ignoreIssues": {
+        "shiki.mjs": ["duplicates"]
+      }
+    }
+  }
+}

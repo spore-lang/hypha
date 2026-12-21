@@ -1,0 +1,119 @@
+// Editing grammar: preserves declaration roles and nested source regions.
+// The recognition grammar in spec/grammar/spore.ohm owns language acceptance.
+@top Source { item* }
+
+@precedence { binding, suffix @right, declaration @cut }
+@skip { whitespace | Comment }
+
+item {
+  FromDeclaration | InterpretationDeclaration | TypeDeclaration | WhereClause | ModuleDeclaration | ImportDeclaration | FunctionDeclaration | FieldDeclaration |
+  ValueDeclaration | PatternBinding | ModuleDoc | LevelPrefix | LambdaBinding |
+  expression | Keyword | Separator
+}
+expression { headerExpression | Block }
+headerExpression {
+  Reference | Member | Number | String | PrefixedString | operator | Parens | Brackets |
+  Dimension | Boundary | ExplicitHole
+}
+
+// Contextual words can still be identifiers outside these declarations.
+FromDeclaration[@dynamicPrecedence=2] { FromKeyword PropertyName ";" }
+FromKeyword { @extend<Identifier, "from"> }
+InterpretationDeclaration { AsKeyword !declaration InterpretationKind (op<":"> | op<"=">) }
+InterpretationKind { kw<"type"> | kw<"fn"> | @extend<Identifier, "super"> }
+TypeDeclaration { TypeKeyword !declaration LevelParameters? TypeName (!suffix TypeGenericParameters)? }
+// Keep subjects in a case header out of the surrounding block's property bindings.
+WhereClause[@dynamicPrecedence=2] {
+  WhereKeyword Reference (headerExpression | "," | op<":"> | ControlKeyword)* (Block | ";")
+}
+ModuleDoc { "@doc.module" Parens }
+ModuleDeclaration { ModuleKeyword !declaration NamespaceName }
+ImportDeclaration[@dynamicPrecedence=2] { ImportKeyword NamespaceName ("." PropertyName)* ";" }
+FunctionDeclaration {
+  FunctionKeyword !declaration LevelParameters? (TypeName ".")? FunctionName GenericParameters? Parens
+}
+FieldDeclaration {
+  FieldKeyword !declaration LevelParameters? PropertyName GenericParameters? op<":">
+}
+ValueDeclaration[@dynamicPrecedence=1] {
+  BindingKeyword ~binding LevelParameters? VariableDefinition (!suffix GenericParameters)? !binding (op<":"> | op<"=">)
+}
+PatternBinding { BindingKeyword ~binding }
+LevelPrefix { LevelParameters ~level (!suffix GenericParameters)? }
+
+TypeName { Identifier }
+NamespaceName { Identifier }
+FunctionName { Identifier }
+PropertyName { Identifier ~name }
+VariableDefinition { Identifier }
+ParameterName { Identifier ~name }
+GenericName { Identifier }
+
+Reference { Identifier ~name (!suffix LevelArguments)? }
+Member { "." (PropertyName (!suffix LevelArguments)? | Number) }
+PrefixedString { Identifier ~name String }
+@skip {} {
+  LevelParameters { "@<" (levelWhitespace | LevelComment | LevelName | LevelComma)* LevelClose }
+  LevelArguments { "@<" levelItem* LevelClose }
+  LevelName { LevelIdentifier }
+  levelItem { levelWhitespace | LevelComment | LevelIdentifier | LevelNumber | LevelPlus | LevelJoin | LevelComma | LevelGroup }
+  LevelGroup { LevelOpenParen levelItem* LevelCloseParen }
+}
+@local tokens {
+  levelWhitespace { @whitespace+ }
+  LevelComment { "#" ![\n\r\u2028\u2029]* }
+  LevelIdentifier { (letter | "_") (letter | @digit | "_")* }
+  LevelNumber { @digit+ }
+  LevelClose { ">" }
+  LevelPlus { "+" }
+  LevelJoin { "\\/" }
+  LevelComma { "," }
+  LevelOpenParen { "(" }
+  LevelCloseParen { ")" }
+}
+
+TypeGenericParameters { !suffix "[" (TypeGenericParameter ("," TypeGenericParameter)* ","?)? "]" }
+TypeGenericParameter { (op<"+"> | op<"-">)? GenericName ((op<":"> | op<"<:"> | op<":>">) expression*)? }
+ErasedMarker { @extend<Identifier, "erased"> }
+GenericParameters { !suffix "[" (GenericParameter ("," GenericParameter)* ","?)? "]" }
+GenericParameter { ErasedMarker? GenericName ((op<":"> | op<"<:"> | op<":>">) expression*)? }
+
+Parens { "(" parameterItem* ")" }
+parameterItem { ParameterBinding | item }
+ParameterBinding[@dynamicPrecedence=1] { ErasedMarker? ParameterName GenericParameters? (op<":"> | op<"<:"> | op<":>">) }
+LambdaBinding[@dynamicPrecedence=1] { ParameterName op<"=>"> }
+Brackets { "[" item* "]" }
+Block { "{" blockItem* "}" }
+blockItem { PropertyBinding | WildcardArm | item }
+// The catch-all arm in an ordinary match does not bind a lambda parameter.
+WildcardArm[@dynamicPrecedence=2] { Wildcard op<"=>"> }
+Wildcard { @extend<Identifier, "_"> }
+PropertyBinding[@dynamicPrecedence=1] { (LevelParameters ~level)? PropertyName GenericParameters? op<":"> }
+Dimension { "@" (Identifier | Number | Parens) }
+Boundary { "@[" item* "]" }
+
+Keyword { ControlKeyword | CasesKeyword | VisibilityKeyword | SourceModifier | FixityKeyword }
+Separator { ";" | "," | op<":"> | op<"="> }
+
+
+kw<word> { @specialize[@name={word}]<Identifier, word> }
+op<symbol> { @specialize[@name={symbol}]<Operator, symbol> }
+operator { Operator | op<"+"> | op<"-"> | op<">"> | op<"<:"> | op<":>"> | op<"\\/"> | op<"=>"> }
+{{keywords}}
+
+@tokens {
+  whitespace { @whitespace+ }
+  // Non-ASCII names stay readable even before the recognizer validates characters.
+  letter { @asciiLetter | $[\u{a1}-\u{167f}\u{1681}-\u{1fff}\u{200b}-\u{2027}\u{202a}-\u{202e}\u{2030}-\u{205e}\u{2060}-\u{2fff}\u{3001}-\u{10ffff}] }
+  Identifier { (letter | "_") (letter | @digit | "_")* }
+  ExplicitHole { "@{}" }
+  Comment { "#" ![\n\r\u2028\u2029]* }
+  String { "\"" (!["\\] | "\\" _)* ("\"" | "\\"? @eof) }
+  Number { @digit (@digit | "_")* ("." @digit (@digit | "_")*)? ($[eE] $[+\-]? @digit (@digit | "_")*)? (letter (letter | @digit | "_")*)? }
+  Operator { $[+\-*/%=<>!:&|^?$]+ | "~=" | "~~" | "~" | "\\/" | "..." }
+  @precedence { ExplicitHole, "@doc.module", "@<", "@[", "@" }
+  @precedence { ExplicitHole, Operator, "." }
+  "(" ")" "[" "]" "{" "}" "@<" "@[" "@" "." "," ";"
+}
+
+@detectDelim

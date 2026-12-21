@@ -1,0 +1,6 @@
+[files]
+# Lezer encodes parser tables as strings. The generator checks the complete file.
+extend-exclude = ["grammars/lezer/spore.syntax.json"]
+
+[default.extend-words]
+arbitre = "arbitre"

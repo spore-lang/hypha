@@ -1,0 +1,65 @@
+min_version = "2026.11.15"
+
+[tools]
+gitleaks = "8.30.1"
+node = "26.14.0"
+prek = "0.6.1"
+uv = "0.13.13"
+
+[tasks.setup]
+description = "Install workspace dependencies and local Git hooks"
+run = [
+  "pnpm install --frozen-lockfile",
+  'if [ "${CI:-}" != "true" ]; then prek install --prepare-hooks; fi',
+]
+
+[tasks.check]
+description = "Validate tasks and run read-only checks on tracked and new files"
+run = [
+  "mise tasks validate",
+  "prek validate-config prek.toml",
+  "git ls-files --cached --others --exclude-standard -z | xargs -0 prek run --files",
+]
+
+[tasks.format]
+description = "Format sources, manifests and TOML"
+run = [
+  "pnpm run format",
+  "git ls-files --cached --others --exclude-standard -z '*.toml' | xargs -0 uvx --from tombi==1.9.0 tombi format --offline",
+]
+
+[tasks.build]
+description = "Compile the VS Code extension"
+run = "pnpm run build"
+
+[tasks."build:grammars"]
+description = "Regenerate the committed Lezer table"
+run = "pnpm run build:grammars"
+
+[tasks.test]
+description = "Check the generated table and run both local grammar suites"
+run = "pnpm test"
+
+[tasks."test:spec"]
+description = "Check both grammars against the Spore Spec checkout"
+run = "pnpm run test:spec"
+
+[tasks."smoke:lsp"]
+description = "Exercise a real spore-lsp over stdio"
+run = "pnpm run smoke:lsp"
+
+[tasks.verify]
+description = "Run workspace checks and tests, build the extension and smoke-test spore-lsp"
+run = "pnpm run verify"
+
+[tasks.watch]
+description = "Watch and compile the VS Code extension"
+run = "pnpm run watch"
+
+[tasks.coverage]
+description = "Measure runtime coverage of the grammar entry points"
+run = "node --test --experimental-test-coverage --test-coverage-include='grammars/*/*.mjs' grammars/*/tests/*.test.mjs"
+
+[tasks.benchmark]
+description = "Measure TextMate tokenization on typical and adversarial inputs"
+run = "pnpm --dir grammars/textmate run benchmark"

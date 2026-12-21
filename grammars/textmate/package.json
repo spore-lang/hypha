@@ -1,0 +1,125 @@
+{
+  "name": "spore",
+  "displayName": "Spore",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Complete TextMate syntax highlighting for Spore",
+  "categories": [
+    "Programming Languages"
+  ],
+  "publisher": "spore-lang",
+  "files": [
+    "syntaxes/spore.tmLanguage.json",
+    "language-configuration.json",
+    "shiki.mjs"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./shiki.mjs",
+    "./grammar": "./syntaxes/spore.tmLanguage.json"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "benchmark": "node tests/performance.mjs"
+  },
+  "devDependencies": {
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.2.1"
+  },
+  "contributes": {
+    "configurationDefaults": {
+      "editor.tokenColorCustomizations": {
+        "[Dark Modern][Default Dark Modern][Dark+][Default Dark+][Visual Studio Dark][Dark 2026]": {
+          "textMateRules": [
+            {
+              "scope": [
+                "storage.modifier.primitive.spore",
+                "storage.modifier.axiom.spore"
+              ],
+              "settings": {
+                "foreground": "#FF9E64"
+              }
+            },
+            {
+              "scope": [
+                "punctuation.definition.universe.begin.spore",
+                "punctuation.definition.universe.end.spore",
+                "variable.parameter.universe.spore",
+                "variable.other.universe.spore",
+                "meta.level-parameters.spore constant.numeric.spore",
+                "meta.level-arguments.spore constant.numeric.spore"
+              ],
+              "settings": {
+                "foreground": "#54D9BA"
+              }
+            },
+            {
+              "scope": "variable.parameter.universe.spore",
+              "settings": {
+                "fontStyle": "bold"
+              }
+            }
+          ]
+        },
+        "[Light Modern][Default Light Modern][Light+][Default Light+][Visual Studio Light][Light 2026]": {
+          "textMateRules": [
+            {
+              "scope": [
+                "storage.modifier.primitive.spore",
+                "storage.modifier.axiom.spore"
+              ],
+              "settings": {
+                "foreground": "#A74300"
+              }
+            },
+            {
+              "scope": [
+                "punctuation.definition.universe.begin.spore",
+                "punctuation.definition.universe.end.spore",
+                "variable.parameter.universe.spore",
+                "variable.other.universe.spore",
+                "meta.level-parameters.spore constant.numeric.spore",
+                "meta.level-arguments.spore constant.numeric.spore"
+              ],
+              "settings": {
+                "foreground": "#007565"
+              }
+            },
+            {
+              "scope": "variable.parameter.universe.spore",
+              "settings": {
+                "fontStyle": "bold"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "languages": [
+      {
+        "id": "spore",
+        "aliases": [
+          "Spore",
+          "spore"
+        ],
+        "extensions": [
+          ".sp"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "spore",
+        "scopeName": "source.spore",
+        "path": "./syntaxes/spore.tmLanguage.json",
+        "unbalancedBracketScopes": [
+          "keyword.operator.spore"
+        ]
+      }
+    ]
+  },
+  "engines": {
+    "vscode": "^1.74.0"
+  }
+}

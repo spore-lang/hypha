@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build sibling spore-lsp",
+      "type": "process",
+      "command": "cargo",
+      "options": {
+        "cwd": "${workspaceFolder}/../spore"
+      },
+      "problemMatcher": "$rustc",
+      "group": "build",
+      "args": ["build", "--locked", "-p", "spore-lsp"]
+    },
+    {
+      "label": "Verify Hypha",
+      "type": "process",
+      "group": "test",
+      "dependsOn": ["Build sibling spore-lsp"],
+      "problemMatcher": "$tsc",
+      "command": "mise",
+      "args": ["run", "verify"]
+    },
+    {
+      "label": "Watch Hypha VS Code extension",
+      "type": "process",
+      "isBackground": true,
+      "problemMatcher": "$tsc-watch",
+      "command": "mise",
+      "args": ["run", "watch"]
+    }
+  ]
+}

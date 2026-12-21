@@ -1,0 +1,6 @@
+[global]
+# The bilingual reference includes long grammar examples and scope tables.
+disable = ["MD013"]
+
+[per-file-ignores]
+".github/pull_request_template.md" = ["MD041"]

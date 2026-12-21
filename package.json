@@ -1,0 +1,29 @@
+{
+  "name": "hypha",
+  "version": "0.1.0",
+  "private": true,
+  "description": "VS Code integration and shared highlighting grammars for Spore",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm --dir editors/vscode run build",
+    "build:grammars": "pnpm --dir grammars/lezer run build",
+    "watch": "pnpm --dir editors/vscode run watch",
+    "format": "vp fmt .",
+    "format:check": "vp fmt --check .",
+    "lint": "vp lint --type-aware --deny-warnings .",
+    "typecheck": "pnpm --dir editors/vscode run check",
+    "deps:check": "knip",
+    "check": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run deps:check",
+    "test": "pnpm run test:grammars:local && pnpm run build && node --test tests/server.test.mjs",
+    "test:grammars:local": "pnpm --dir grammars/lezer test && pnpm --dir grammars/textmate test",
+    "test:spec": "node --test tests/spec.test.mjs",
+    "test:grammars": "pnpm run test:grammars:local && pnpm run test:spec",
+    "smoke:lsp": "node scripts/smoke-spore-lsp.mjs",
+    "verify": "pnpm run check && pnpm test && pnpm run smoke:lsp"
+  },
+  "devDependencies": {
+    "knip": "6.43.0",
+    "vite-plus": "1.5.0"
+  },
+  "packageManager": "pnpm@12.26.0"
+}

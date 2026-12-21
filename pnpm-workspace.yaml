@@ -1,0 +1,12 @@
+packages:
+  - editors/*
+  - grammars/*
+
+# Checks must never update dependencies or the lockfile.
+verifyDepsBeforeRun: error
+
+# Vite+ supplies Vitest with its own Vite build, versioned alongside the CLI.
+peerDependencyRules:
+  allowedVersions:
+    "vitest>vite": "1.5.0"
+    "@vitest/mocker>vite": "1.5.0"
