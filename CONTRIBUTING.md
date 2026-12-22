@@ -1,11 +1,11 @@
 # 贡献指南
 
-先按 [README](README.md#quick-start) 安装工具和依赖。首次安装建议使用与 CI 相同的 mise 版本。
+先按 [README](README.md#quick-start) 安装工具和依赖。首次安装建议使用满足 [mise.toml](mise.toml) 最低版本要求的 mise。
 
 ## 开发与验证
 
 工具与任务见 [mise.toml](mise.toml)，完整入口为 `mise run verify`。
-升级 mise 管理的工具时用 `mise lock --platform macos-arm64,linux-x64` 同步两种平台的校验信息。
+升级 mise 管理的工具时用 `mise lock --platform linux-x64,linux-arm64,macos-arm64` 同步三种平台的校验信息。
 pnpm 版本由 [package.json](package.json) 的 `packageManager` 指定，交给独立版 `vp` 解析。
 
 ## 修改语法或扩展

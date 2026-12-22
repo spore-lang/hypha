@@ -18,7 +18,7 @@ the declarative TextMate package remain separate.
 
 Install Git, [mise](https://mise.jdx.dev/) and the [standalone Vite+ CLI](https://viteplus.dev/guide/global-cli).
 Use mise for Node.js and enable pnpm management in Vite+ to pick up the version in [package.json](package.json).
-Review [mise.toml](mise.toml) and run these commands from the repo root. CI uses mise `2026.12.5`.
+Review [mise.toml](mise.toml) and run these commands from the repo root.
 
 ```sh
 mise trust mise.toml
