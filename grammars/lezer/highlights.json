@@ -3,7 +3,7 @@
   "ExplicitHole": "keyword",
   "String PrefixedString/Identifier": "string",
   "Number LevelNumber": "number",
-  "Keyword! TypeKeyword! WhereKeyword! ModuleKeyword! ImportKeyword! FunctionKeyword! FieldKeyword! BindingKeyword! AsKeyword! InterpretationKind! FromKeyword! ErasedMarker! \"@doc.module\"": "keyword",
+  "Keyword! TypeKeyword! WhereKeyword! ModuleKeyword! ImportKeyword! FunctionKeyword! FieldKeyword! PropertyKeyword! BindingKeyword! AsKeyword! InterpretationKind! FromKeyword! ErasedMarker! \"@doc.module\"": "keyword",
   "TypeName!": "type",
   "NamespaceName!": "namespace",
   "FunctionName!": "function",

@@ -17,6 +17,7 @@ exports.run = async function run() {
     'fn@<u> 恒等[A: Type@<u>](x: A) -> A { "first\n# still string" }\nstatic value = 恒等@<0>[Nat](1);\n' +
       "static levels = F@<1, u + 2>(1, 2);\n" +
       "pub primitive fn@<u> transport[A: Type@<u>](x: A) -> A;\npub axiom static witness: P;\n" +
+      "type C { pub erased field controls: S.Point; }\nstatic bound = c.controls;\n" +
       fs.readFileSync(path.join(__dirname, "fixtures/default-match.sp"), "utf8"),
   );
   const document = await vscode.workspace.openTextDocument(file);
@@ -31,6 +32,7 @@ exports.run = async function run() {
   const has = (text, scope) =>
     tokens.some((token) => token.c === text && token.t.split(" ").includes(scope));
   for (const [text, scope] of [
+    ["erased", "storage.modifier.erased.spore"],
     ["primitive", "storage.modifier.primitive.spore"],
     ["axiom", "storage.modifier.axiom.spore"],
     ["@<", "punctuation.definition.universe.begin.spore"],
@@ -56,6 +58,9 @@ exports.run = async function run() {
   );
   for (const theme of ["dark_modern", "light_modern"]) {
     const color = (token) => token.r[theme].split(" ").at(-1);
+    const [declaration, access] = tokens.filter(({ c }) => c === "controls");
+    assert.notEqual(color(declaration), color(access), `${theme}: declaration and access`);
+    assert.notEqual(color(access), color(tokens.find(({ c }) => c === "c")), `${theme}: receiver`);
     const expected = color(levels[0]);
     for (const token of levels) assert.equal(color(token), expected, `${theme}: ${token.t}`);
     for (const digit of ["1", "2"]) {

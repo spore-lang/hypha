@@ -38,6 +38,7 @@ Lab 后端打包 `spore.syntax.json`，通过 manifest 的 `editor.syntax`／`re
 | `module` 后的声明名 | `namespace` | `entity.name.namespace` |
 | `fn` 和 `method` 后的声明名 | `function` | `entity.name.function` |
 | `field` 和 `property` 声明、构造填值键、点后成员名 | `property` | `variable.other.property` |
+| 字段与参数的 `erased` 修饰符 | `keyword` | `storage.modifier.erased` |
 | `axiom`、`primitive` 来源修饰符 | `keyword` | `storage.modifier.axiom`／`storage.modifier.primitive` |
 | 普通引用、`let`／`static` 声明名（含带修饰符的 `static`） | `variable` | `variable.other` |
 | 具名参数、lambda binder | `parameter` | `variable.parameter` |
@@ -50,6 +51,10 @@ Lab 后端打包 `spore.syntax.json`，通过 manifest 的 `editor.syntax`／`re
 | 连续运算符、层级 `+` 和 `\/` | `operator` | `keyword.operator` |
 | 层级列表的 `@<` 和 `>` | `punctuation` | `punctuation.definition.universe.begin`／`punctuation.definition.universe.end` |
 | 其他括号、分隔符与维度标记 | `punctuation` | `punctuation.*` |
+
+在适配的 VS Code 与 Cursor 深浅主题中，`pub erased field controls: S.Point;` 的 `erased` 和其他修饰符同色，`controls` 用蓝色粗体，点后的 `Point` 和构造填值键用紫色。字段声明名靠父 scope `meta.field-declaration.spore` 区分，主题仍可覆盖。裸写的 `delta(eps)` 可能调用字段、参数或函数，按普通引用显示。
+
+`erased` 不是保留字。TextMate 根据同一行后面的 `field` 或参数名识别修饰符；`field erased: T`、`(erased: T)` 和 `x.erased` 仍是名字。跨行或注释隔开的修饰符可能按普通名字显示。
 
 普通引用不按首字母大小写猜测类型。`Type`、`Path`、`Nat`、`Self`、`self`、`true`、`false`、`refl`、`max` 等名字不是硬关键字；写出 `Prop` 或 `Eq` 也按普通名字着色。类型／索引参数的 kind、成员是方法还是字段、名字是否来自序幕，需要名称解析或类型服务；当前高亮不提供这些结论。
 

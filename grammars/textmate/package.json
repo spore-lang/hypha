@@ -29,10 +29,24 @@
   "contributes": {
     "configurationDefaults": {
       "editor.tokenColorCustomizations": {
-        "[Dark Modern][Default Dark Modern][Dark+][Default Dark+][Visual Studio Dark][Dark 2026]": {
+        "[Dark Modern][Default Dark Modern][Dark+][Default Dark+][Visual Studio Dark][Dark 2026][Cursor Dark]": {
           "textMateRules": [
             {
+              "scope": "variable.other.property.spore",
+              "settings": {
+                "foreground": "#C8B5FF"
+              }
+            },
+            {
+              "scope": "meta.field-declaration.spore variable.other.property.spore",
+              "settings": {
+                "foreground": "#9CDCFE",
+                "fontStyle": "bold"
+              }
+            },
+            {
               "scope": [
+                "storage.modifier.erased.spore",
                 "storage.modifier.primitive.spore",
                 "storage.modifier.axiom.spore"
               ],
@@ -61,10 +75,24 @@
             }
           ]
         },
-        "[Light Modern][Default Light Modern][Light+][Default Light+][Visual Studio Light][Light 2026]": {
+        "[Light Modern][Default Light Modern][Light+][Default Light+][Visual Studio Light][Light 2026][Cursor Light]": {
           "textMateRules": [
             {
+              "scope": "variable.other.property.spore",
+              "settings": {
+                "foreground": "#68429B"
+              }
+            },
+            {
+              "scope": "meta.field-declaration.spore variable.other.property.spore",
+              "settings": {
+                "foreground": "#005B92",
+                "fontStyle": "bold"
+              }
+            },
+            {
               "scope": [
+                "storage.modifier.erased.spore",
                 "storage.modifier.primitive.spore",
                 "storage.modifier.axiom.spore"
               ],

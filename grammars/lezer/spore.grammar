@@ -33,7 +33,7 @@ FunctionDeclaration {
   FunctionKeyword !declaration LevelParameters? (TypeName ".")? FunctionName GenericParameters? Parens
 }
 FieldDeclaration {
-  FieldKeyword !declaration LevelParameters? PropertyName GenericParameters? op<":">
+  (ErasedMarker? FieldKeyword | PropertyKeyword) !declaration LevelParameters? PropertyName GenericParameters? op<":">
 }
 ValueDeclaration[@dynamicPrecedence=1] {
   BindingKeyword ~binding LevelParameters? VariableDefinition (!suffix GenericParameters)? !binding (op<":"> | op<"=">)
@@ -74,7 +74,7 @@ PrefixedString { Identifier ~name String }
 
 TypeGenericParameters { !suffix "[" (TypeGenericParameter ("," TypeGenericParameter)* ","?)? "]" }
 TypeGenericParameter { (op<"+"> | op<"-">)? GenericName ((op<":"> | op<"<:"> | op<":>">) expression*)? }
-ErasedMarker { @extend<Identifier, "erased"> }
+ErasedMarker[@dynamicPrecedence=1] { @extend<Identifier, "erased"> }
 GenericParameters { !suffix "[" (GenericParameter ("," GenericParameter)* ","?)? "]" }
 GenericParameter { ErasedMarker? GenericName ((op<":"> | op<"<:"> | op<":>">) expression*)? }
 
