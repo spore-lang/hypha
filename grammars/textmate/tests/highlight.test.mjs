@@ -38,6 +38,32 @@ await test("declarations and members retain their roles in nested scopes", () =>
   assert.deepEqual(roles(source, "value"), Array(3).fill("variable.other.property.spore"));
 });
 
+await test("erased modifies fields and binders without reserving the name", () => {
+  const modifier = "storage.modifier.erased.spore";
+  const source = `type C {
+    pub erased field controls: (eps: S.Radius, x: S.Point) ->
+      S.near(delta(eps), x, a);
+    field erased: Int;
+  }
+  fn use[erased A: Type](erased proof: A, erased: Int) -> Int { erased }`;
+  assert.deepEqual(roles(source, "erased"), [
+    modifier,
+    "variable.other.property.spore",
+    modifier,
+    modifier,
+    "variable.parameter.spore",
+    "variable.other.spore",
+  ]);
+  assert.equal(firstRole(source, "controls"), "variable.other.property.spore");
+  assert.equal(firstRole(source, "near"), "variable.other.property.spore");
+  assert.equal(firstRole(source, "A"), "variable.parameter.generic.spore");
+  assert.equal(firstRole(source, "proof"), "variable.parameter.spore");
+  assert.equal(firstRole("(erased p) => 0", "erased"), modifier);
+  assert.equal(firstRole("(erased _: P) -> Q", "erased"), modifier);
+  assert.equal(firstRole("c.erased", "erased"), "variable.other.property.spore");
+  assert.equal(firstRole("static erased = 1;", "erased"), "variable.other.spore");
+});
+
 await test("as type and as fn keep their annotations and projections in expression scope", () => {
   const source = readFileSync(new URL("./fixtures/interpretations.sp", import.meta.url), "utf8");
   for (const [word, count] of [

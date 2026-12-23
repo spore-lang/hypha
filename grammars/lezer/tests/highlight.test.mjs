@@ -288,11 +288,15 @@ await test("legacy highlight fixtures still produce ordered non-overlapping sour
   }
 });
 
-await test("erased stays contextual in generic and ordinary parameters", () => {
-  const source = "fn f[erased A: Type](erased x: A) -> Int { 0 } static erased = 1;";
+await test("erased stays contextual in fields and parameters", () => {
+  const source =
+    "type C { pub erased field controls: S.Point; field erased: Int; } " +
+    "fn f[erased A: Type](erased x: A) -> Int { 0 } static erased = 1;";
   assert.deepEqual(
     tokens(source).filter(([word]) => word === "erased"),
     [
+      ["erased", "keyword"],
+      ["erased", "property"],
       ["erased", "keyword"],
       ["erased", "keyword"],
       ["erased", "variable"],
