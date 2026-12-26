@@ -1,21 +1,31 @@
 #!/usr/bin/env node
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { delimiter, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const exeName = process.platform === "win32" ? "spore-lsp.exe" : "spore-lsp";
+
+function findOnPath(name) {
+  for (const dir of (process.env.PATH ?? "").split(delimiter)) {
+    if (!dir) continue;
+    const candidate = join(dir, name);
+    if (existsSync(candidate)) return candidate;
+  }
+  return undefined;
+}
+
 const binary =
   process.env.HYPHA_SERVER_PATH ||
-  resolve(
-    repoRoot,
-    "../spore/target/debug",
-    process.platform === "win32" ? "spore-lsp.exe" : "spore-lsp",
-  );
+  findOnPath(exeName) ||
+  resolve(repoRoot, "../spore/target/debug", exeName);
 
 if (!existsSync(binary)) {
   console.error(`spore-lsp not found: ${binary}`);
-  console.error("Build it with: cd ../spore && cargo build --locked -p spore-lsp");
+  console.error(
+    "Install it with `mise install` or build locally with: cd ../spore && cargo build --locked -p spore-lsp",
+  );
   process.exit(1);
 }
 
