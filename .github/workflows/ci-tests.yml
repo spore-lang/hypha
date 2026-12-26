@@ -41,17 +41,5 @@ jobs:
       - run: mise run test:spec
         env:
           SPORE_SPEC_DIR: ${{ github.workspace }}/.artifacts/spore-spec
-      - name: Check out the bootstrap language server
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: spore-lang/spore
-          ref: 872c6a7e634ca9aabd60b501b127dfc55057893c
-          path: .artifacts/spore
-          persist-credentials: false
-      - name: Build spore-lsp
-        working-directory: .artifacts/spore
-        run: cargo build --locked -p spore-lsp
       - name: Verify the LSP lifecycle over stdio
-        env:
-          HYPHA_SERVER_PATH: ${{ github.workspace }}/.artifacts/spore/target/debug/spore-lsp
         run: mise run smoke:lsp
