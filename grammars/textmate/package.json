@@ -47,6 +47,7 @@
             {
               "scope": [
                 "storage.modifier.erased.spore",
+                "storage.modifier.extern.spore",
                 "storage.modifier.primitive.spore",
                 "storage.modifier.axiom.spore"
               ],
@@ -93,6 +94,7 @@
             {
               "scope": [
                 "storage.modifier.erased.spore",
+                "storage.modifier.extern.spore",
                 "storage.modifier.primitive.spore",
                 "storage.modifier.axiom.spore"
               ],

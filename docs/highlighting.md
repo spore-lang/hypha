@@ -30,7 +30,7 @@ Lab 后端打包 `spore.syntax.json`，通过 manifest 的 `editor.syntax`／`re
 | 结构 | Lezer 角色 | TextMate scope（省略 `.spore`） |
 | --- | --- | --- |
 | `#` 行注释，包括层级列表内注释 | `comment` | `comment.line.number-sign` |
-| 字符串，包括前缀与原始换行 | `string` | `string.quoted.double` |
+| 字符串，包括前缀、多行块字符串与原始换行 | `string` | `string.quoted.double`／`string.quoted.double.block` |
 | 字符串转义 | `string` | `constant.character.escape` |
 | 数字，包括指数、后缀与层级偏移 | `number` | `constant.numeric` |
 | 声明关键字／其他硬关键字 | `keyword` | `keyword.declaration`／`keyword.control` |
@@ -39,7 +39,8 @@ Lab 后端打包 `spore.syntax.json`，通过 manifest 的 `editor.syntax`／`re
 | `fn` 和 `method` 后的声明名 | `function` | `entity.name.function` |
 | `field` 和 `property` 声明、构造填值键、点后成员名 | `property` | `variable.other.property` |
 | 字段与参数的 `erased` 修饰符 | `keyword` | `storage.modifier.erased` |
-| `axiom`、`primitive` 来源修饰符 | `keyword` | `storage.modifier.axiom`／`storage.modifier.primitive` |
+| `axiom`、`primitive`、`extern` 来源修饰符 | `keyword` | `storage.modifier.axiom`／`storage.modifier.primitive`／`storage.modifier.extern` |
+| 文档与版本属性 `@doc`、`@doc.module`、`@doc.example`、`@since`、`@deprecated` | `keyword` | `keyword.declaration` |
 | 普通引用、`let`／`static` 声明名（含带修饰符的 `static`） | `variable` | `variable.other` |
 | 具名参数、lambda binder | `parameter` | `variable.parameter` |
 | 维度名 | `parameter` | `variable.parameter.dimension` |
