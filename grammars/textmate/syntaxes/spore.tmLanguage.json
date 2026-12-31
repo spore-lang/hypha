@@ -24,6 +24,11 @@
         }
       ]
     },
+    "block-string": {
+      "name": "string.quoted.double.block.spore",
+      "begin": "(\"{3,})(?=[ \\t]*(?:\\r?\\n|$))",
+      "end": "^[ \\t]*\\1(?!\")"
+    },
     "number": {
       "name": "constant.numeric.spore",
       "match": "(?<![\\p{L}\\p{N}_])(?:0x_*[\\da-fA-F][\\da-fA-F_]*|0o_*[0-7][0-7_]*|0b_*[01][01_]*|\\d[\\d_]*(?:(?<=\\d)\\.\\d[\\d_]*)?(?:[eE][+-]?\\d[\\d_]*)?)(?:\\p{L}[\\p{L}\\p{N}_]*)?(?![\\p{L}\\p{N}_])"
@@ -38,7 +43,7 @@
     },
     "operator": {
       "name": "keyword.operator.spore",
-      "match": "[+*/%=<>!:&|^?$-]+|~=|~~|~|\\\\/|\\.\\.\\."
+      "match": "[+*/%=<>!:&|^?$-]+|~>|~=|~~|~|\\\\/|\\.\\.\\."
     },
     "punctuation": {
       "name": "punctuation.separator.spore",
@@ -637,11 +642,15 @@
       "patterns": [
         {
           "name": "keyword.declaration.spore",
-          "match": "(?<![\\p{L}\\p{N}_.])(?:import|where)(?![\\p{L}\\p{N}_])|@doc\\.module(?![\\p{L}\\p{N}_])"
+          "match": "(?<![\\p{L}\\p{N}_.])(?:import|where)(?![\\p{L}\\p{N}_])|@(?:doc\\.(?:module|example)|doc|since|deprecated)(?![\\p{L}\\p{N}_])"
         },
         {
           "name": "storage.modifier.erased.spore",
           "match": "(?<![\\p{L}\\p{N}_.])erased(?=[ \\t]+field(?![\\p{L}\\p{N}_]))"
+        },
+        {
+          "name": "storage.modifier.extern.spore",
+          "match": "(?<![\\p{L}\\p{N}_.])extern(?=[ \\t]+fn(?![\\p{L}\\p{N}_]))"
         },
         {
           "name": "storage.modifier.$0.spore",
@@ -671,6 +680,9 @@
       "patterns": [
         {
           "include": "#comment"
+        },
+        {
+          "include": "#block-string"
         },
         {
           "include": "#string"

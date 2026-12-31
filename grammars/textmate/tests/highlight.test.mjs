@@ -13,11 +13,14 @@ const roles = (source, word) =>
 const firstRole = (source, word) => roles(source, word)[0];
 
 await test("the Shiki entry exposes the same standalone grammar as VS Code", () => {
-  assert.equal(spore.id, "spore");
-  assert.deepEqual(
-    spore.grammar,
-    JSON.parse(readFileSync(new URL("../syntaxes/spore.tmLanguage.json", import.meta.url))),
+  const expectedGrammar = JSON.parse(
+    readFileSync(new URL("../syntaxes/spore.tmLanguage.json", import.meta.url)),
   );
+  assert.equal(spore.name, "spore");
+  assert.equal(spore.scopeName, "source.spore");
+  assert.ok(spore.aliases.includes("sp"));
+  assert.deepEqual(spore.patterns, expectedGrammar.patterns);
+  assert.deepEqual(spore.repository, expectedGrammar.repository);
 });
 
 await test("declarations and members retain their roles in nested scopes", () => {
@@ -445,4 +448,39 @@ await test("record projection and input markers are contextual", () => {
     "variable.other.spore",
     "variable.other.property.spore",
   ]);
+});
+
+await test("extern declarations, runtime arrows, doc attributes and block strings keep their roles", () => {
+  const externDecl = "pub extern fn write(text: Str) ~> Bool;";
+  assert.equal(firstRole(externDecl, "extern"), "storage.modifier.extern.spore");
+  assert.equal(firstRole(externDecl, "write"), "entity.name.function.spore");
+  assert.equal(firstRole(externDecl, "~>"), "keyword.operator.spore");
+  assert.equal(firstRole("static extern = 1;", "extern"), "variable.other.spore");
+  assert.deepEqual(roles("fn use(extern: Int) { extern }", "extern"), [
+    "variable.parameter.spore",
+    "variable.other.spore",
+  ]);
+
+  const documented = `@doc.module("Block strings")
+@doc(""""
+    Example
+    static text = """
+        # raw
+    """;
+    """")
+@doc.example("builtin-preloaded-names")
+@since("1.0")
+@deprecated("old")
+pub static@<u> refl = Id.refl@<u>;`;
+  for (const attr of ["@doc.module", "@doc", "@doc.example", "@since", "@deprecated"]) {
+    assert.equal(firstRole(documented, attr), "keyword.declaration.spore", attr);
+  }
+  assert.ok(
+    tokens(documented).some(
+      ([text, scope]) =>
+        text.includes("static text") && scope === "string.quoted.double.block.spore",
+    ),
+  );
+  assert.equal(firstRole(documented, "refl"), "variable.other.spore");
+  assert.equal(firstRole("@i => value@i", "i"), "variable.parameter.dimension.spore");
 });
