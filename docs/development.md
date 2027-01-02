@@ -25,7 +25,7 @@ HYPHA_SERVER_PATH=/absolute/path/to/spore-lsp mise run smoke:lsp
 1. Open `hypha/` in VS Code. Make sure `mise` and `cargo` are on the task runner's `PATH`.
 2. Start **Run Hypha (Extension Host)**. Its pre-launch tasks build the sibling server and run
    `mise run verify`, including a fresh build of the extension entry point.
-3. Open `../spore/examples/demo.sp` in the new window.
+3. Open `../spore/examples/grow.sp` in the new window.
 4. Run **Hypha: Show Resolved Server Path** to confirm the executable, then
    **Hypha: Restart Language Server** to exercise the client lifecycle.
 

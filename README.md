@@ -10,9 +10,15 @@ grammars also serve clients that display source without a running language serve
 | [Lezer](grammars/lezer/) | Parse partially edited source and generate `spore.syntax.json` for Spore Lab and the reader |
 | [TextMate](grammars/textmate/) | Provide a standalone VS Code grammar, language configuration and Shiki export |
 
-The grammars follow the current Spore Spec. The server still implements the bootstrap dialect.
-A construct can have correct highlighting before the server supports it. The VS Code client and
-the declarative TextMate package remain separate.
+Both the grammars and `spore-lsp` follow the current Spore language (verified in CI against the released `spore-lsp` via `mise run smoke:lsp`). The VS Code client and the declarative TextMate package remain separate.
+
+## Using `spore-lsp` today
+
+The VS Code extension is not yet published to the VS Code Marketplace or Open VSX. You can still use the language server directly:
+
+1. Install `spore` and `spore-lsp` with the [official installer](https://spore-lang.dev/install.sh) or a [release archive](https://github.com/spore-lang/spore/releases) (the `uv` Python package omits `spore-lsp`).
+2. In Neovim, Helix, Zed, or another LSP client, associate `*.sp` with `spore-lsp --stdio` (see the [editor setup guide](https://docs.spore-lang.dev/tooling/)).
+3. In VS Code, build from this checkout (`mise run build`), launch **Run Hypha (Extension Host)**, and optionally point `hypha.server.path` to your installed `spore-lsp`.
 
 ## Quick start
 
